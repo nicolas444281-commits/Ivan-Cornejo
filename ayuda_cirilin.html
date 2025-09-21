@@ -1,0 +1,127 @@
+Dijiste:
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sorpresa de Flores</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Texto inicial */
+    h1 {
+      color: yellow;
+      text-shadow: 0 0 20px yellow, 0 0 40px gold;
+      font-size: 3em;
+      margin-bottom: 20px;
+    }
+
+    /* Ramo que sube */
+    .ramo {
+      font-size: 5em;
+      opacity: 0;
+      transform: translateY(100px);
+      animation: subir 3s ease forwards;
+    }
+
+    @keyframes subir {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Botón sorpresa */
+    #surpriseBtn {
+      display: none;
+      margin-top: 30px;
+      padding: 15px 40px;
+      font-size: 1.5em;
+      font-weight: bold;
+      border: none;
+      border-radius: 15px;
+      background: gold;
+      color: black;
+      cursor: pointer;
+      box-shadow: 0 0 20px yellow, 0 0 40px orange;
+      transition: transform 0.2s;
+    }
+
+    #surpriseBtn:hover {
+      transform: scale(1.1);
+    }
+
+    /* Ramo final gigante */
+    #finalBouquet {
+      display: none;
+      font-size: 8em;
+      text-align: center;
+      margin-top: 20px;
+      animation: aparecer 1s ease forwards;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: scale(0.5); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Fuegos artificiales */
+    .firework {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      animation: explotar 1.5s ease-out forwards;
+    }
+
+    @keyframes explotar {
+      0% { transform: scale(0); opacity: 1; }
+      100% { transform: scale(5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🌼 Nunca dudes que te amo:) 🌼</h1>
+  <div class="ramo">💐🌻💐</div>
+  <button id="surpriseBtn">🎁 ¡SORPRESA! 🎁</button>
+  <div id="finalBouquet">💐🌻🌻🌻🌻🌻💐</div>
+
+  <script>
+    // Mostrar botón después de que sube el ramo
+    setTimeout(() => {
+      document.getElementById("surpriseBtn").style.display = "block";
+    }, 3000);
+
+    // Acción del botón
+    document.getElementById("surpriseBtn").onclick = () => {
+      document.getElementById("finalBouquet").style.display = "block";
+      lanzarFuegos();
+    };
+
+    // Fuegos artificiales
+    function lanzarFuegos() {
+      for (let i = 0; i < 40; i++) {
+        setTimeout(() => {
+          let firework = document.createElement("div");
+          firework.className = "firework";
+          firework.style.left = Math.random() * window.innerWidth + "px";
+          firework.style.top = Math.random() * window.innerHeight + "px";
+          firework.style.background = ["yellow", "red", "blue", "lime", "orange", "violet"][Math.floor(Math.random() * 6)];
+          document.body.appendChild(firework);
+
+          setTimeout(() => firework.remove(), 1500);
+        }, i * 200);
+      }
+    }
+  </script>
+</body>
+</html>
